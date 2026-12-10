@@ -1,5 +1,6 @@
 
 import { Flower2 } from "lucide-react";
+import Link from "next/link";
 
 interface BrandLogoProps {
   showSymbol?: boolean;
@@ -9,7 +10,7 @@ export function BrandLogo({
   showSymbol = true,
 }: BrandLogoProps) {
   return (
-    <a
+    <Link
       href="/"
       className="brand-logo"
       aria-label="Mariá - Página inicial"
@@ -19,6 +20,6 @@ export function BrandLogo({
       )}
 
       <span>Mariá</span>
-    </a>
+    </Link>
   );
 }

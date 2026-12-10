@@ -1,6 +1,7 @@
 
 import { MessageCircle } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
+import Link from "next/link";
 
 const whatsappUrl =
   "https://wa.me/5581998560169?text=Olá! Gostaria de conhecer os produtos da Mariá.";
@@ -12,9 +13,9 @@ export function SiteHeader() {
         <BrandLogo />
 
         <nav className="header-nav" aria-label="Main navigation">
-          <a href="/">Início</a>
-          <a href="/#colecao">Coleção</a>
-          <a href="/#sobre">Sobre a Mariá</a>
+          <Link href="/">Início</Link>
+          <Link href="/produtos">Produtos</Link>
+          <Link href="/#sobre">Sobre</Link>
         </nav>
 
         <a
