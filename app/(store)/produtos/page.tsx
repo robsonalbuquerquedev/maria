@@ -1,5 +1,7 @@
 
+import { Suspense } from "react";
 import type { Metadata } from "next";
+
 import { ProductFilters } from "@/components/products/product-filters";
 import { getSupabaseProducts } from "@/data/supabase-products";
 
@@ -8,9 +10,13 @@ export const metadata: Metadata = {
   description: "Explore a coleção de moda feminina Mariá.",
 };
 
-export default async function ProductsPage() {
+async function ProductCatalog() {
   const products = await getSupabaseProducts();
 
+  return <ProductFilters products={products} />;
+}
+
+export default function ProductsPage() {
   return (
     <main className="section">
       <div className="container">
@@ -27,7 +33,15 @@ export default async function ProductsPage() {
           </p>
         </div>
 
-        <ProductFilters products={products} />
+        <Suspense
+          fallback={
+            <p className="catalog-count">
+              Carregando produtos...
+            </p>
+          }
+        >
+          <ProductCatalog />
+        </Suspense>
       </div>
     </main>
   );

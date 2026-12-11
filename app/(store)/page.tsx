@@ -1,13 +1,24 @@
 
+import { Suspense } from "react";
 import Link from "next/link";
-import { Heart, Leaf, Sparkles, ArrowRight } from "lucide-react";
+import {
+  Heart,
+  Leaf,
+  Sparkles,
+  ArrowRight,
+} from "lucide-react";
+
 import { getSupabaseProducts } from "@/data/supabase-products";
 import { ProductGrid } from "@/components/products/product-grid";
 
-export default async function HomePage() {
+async function FeaturedProducts() {
   const products = await getSupabaseProducts();
   const featuredProducts = products.slice(0, 4);
 
+  return <ProductGrid products={featuredProducts} />;
+}
+
+export default function HomePage() {
   return (
     <main>
       <section className="hero">
@@ -45,7 +56,15 @@ export default async function HomePage() {
             <p>Confira algumas peças da Mariá.</p>
           </div>
 
-          <ProductGrid products={featuredProducts} />
+          <Suspense
+            fallback={
+              <p className="catalog-count">
+                Carregando produtos...
+              </p>
+            }
+          >
+            <FeaturedProducts />
+          </Suspense>
 
           <div className="hero-actions">
             <Link href="/produtos" className="whatsapp-button">

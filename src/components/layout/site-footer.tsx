@@ -1,6 +1,7 @@
 
 import { MessageCircle } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
+import { CurrentYear } from "./current-year";
 
 const whatsappUrl = "https://wa.me/5581998560169";
 
@@ -35,7 +36,7 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-bottom">
-          © {new Date().getFullYear()} Mariá.
+          © <CurrentYear /> Mariá.
           Todos os direitos reservados.
         </div>
       </div>
