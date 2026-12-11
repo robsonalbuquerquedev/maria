@@ -34,5 +34,6 @@ export interface AdminStockColor {
 export interface AdminStockProduct {
   id: string;
   name: string;
+  isActive: boolean;
   colors: AdminStockColor[];
 }

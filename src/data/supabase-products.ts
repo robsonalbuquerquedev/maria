@@ -38,6 +38,7 @@ interface RawProduct {
 interface RawAdminStockProduct {
   id: string;
   name: string;
+  is_active: boolean;
   product_colors: RawProductColor[] | null;
 }
 
@@ -151,11 +152,13 @@ export async function getAdminStockProducts(): Promise<
 > {
   const supabase = await createClient();
 
+
   const { data, error } = await supabase
     .from("products")
     .select(`
       id,
       name,
+      is_active,
       product_colors (
         id,
         name,
@@ -174,6 +177,7 @@ export async function getAdminStockProducts(): Promise<
     (product) => ({
       id: product.id,
       name: product.name,
+      isActive: product.is_active,
       colors: (product.product_colors ?? []).map((color) => ({
         id: color.id,
         name: color.name,
