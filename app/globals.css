@@ -11,7 +11,7 @@
   --color-surface: #fff8fa;
   --color-border: #f3e4e9;
 
-  --font-display: "Brown Sugar", Georgia, serif;
+  --font-display: var(--font-parisienne), Georgia, serif;
   --font-body: Arial, Helvetica, sans-serif;
 }
 

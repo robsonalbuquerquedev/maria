@@ -1,6 +1,14 @@
 
 import type { Metadata } from "next";
+import { Parisienne } from "next/font/google";
 import "./globals.css";
+
+const parisienne = Parisienne({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-parisienne",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -19,7 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body className={parisienne.variable}>
+        {children}
+      </body>
     </html>
   );
 }
