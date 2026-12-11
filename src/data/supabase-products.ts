@@ -11,6 +11,7 @@ type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 interface RawProductColor {
   id: string;
   name: string;
+  stock_quantity: number;
 }
 
 interface RawProductImage {
@@ -44,7 +45,8 @@ const productSelection = `
   created_at,
   product_colors (
     id,
-    name
+    name,
+    stock_quantity
   ),
   product_images (
     id,
@@ -63,6 +65,7 @@ function mapProduct(
     (product.product_colors ?? []).map((color) => ({
       id: color.id,
       name: color.name,
+      stockQuantity: color.stock_quantity,
     }));
 
   const images: SupabaseProductImage[] =

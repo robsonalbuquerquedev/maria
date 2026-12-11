@@ -1,6 +1,8 @@
+
 export interface SupabaseProductColor {
   id: string;
   name: string;
+  stockQuantity: number;
 }
 
 export interface SupabaseProductImage {
