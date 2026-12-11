@@ -9,14 +9,16 @@ export function createWhatsAppUrl(message: string) {
 
 export function createProductMessage(
   productName: string,
-  size: string,
+  sizeInformation: string | null,
   color: string,
 ) {
   return [
     "Olá! Tenho interesse em um produto da Mariá.",
     "",
     `Produto: ${productName}`,
-    `Tamanho: ${size}`,
+    ...(sizeInformation
+      ? [`Informação de tamanho: ${sizeInformation}`]
+      : []),
     `Cor: ${color}`,
     "",
     "Gostaria de consultar a disponibilidade e finalizar minha compra.",

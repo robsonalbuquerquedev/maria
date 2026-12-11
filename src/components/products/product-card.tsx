@@ -1,25 +1,13 @@
 
-import Image from "next/image";
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
-import type { Product } from "@/types/product";
-import {
-  getProductAvailability,
-} from "@/data/products";
+import type { SupabaseProduct } from "@/types/supabase-product";
 
 interface ProductCardProps {
-  product: Product;
+  product: SupabaseProduct;
 }
 
-const availabilityLabels = {
-  available: "Disponível",
-  "low-stock": "Últimas unidades",
-  "out-of-stock": "Esgotado",
-};
-
 export function ProductCard({ product }: ProductCardProps) {
-  const availability = getProductAvailability(product);
-
   const formattedPrice = new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL",
@@ -30,15 +18,17 @@ export function ProductCard({ product }: ProductCardProps) {
       <Link
         href={`/produtos/${product.slug}`}
         className="product-image-link"
+        aria-label={`Ver detalhes de ${product.name}`}
       >
         <div className="product-image">
           {product.images[0] ? (
-            <Image
-              src={product.images[0]}
-              alt={product.name}
-              fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover"
+            <div
+              className="product-image-preview"
+              style={{
+                backgroundImage: `url("${product.images[0].url}")`,
+              }}
+              role="img"
+              aria-label={product.images[0].altText ?? product.name}
             />
           ) : (
             <span>Foto em breve</span>
@@ -47,17 +37,19 @@ export function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       <div className="product-card-content">
-        <span className={`stock-status ${availability}`}>
-          {availabilityLabels[availability]}
-        </span>
-
         <p className="product-category">
-          {product.category}
+          {product.sizeLabel ?? "Consulte tamanhos"}
         </p>
 
         <h3>{product.name}</h3>
 
         <strong>{formattedPrice}</strong>
+
+        {product.colors.length > 0 && (
+          <p className="product-category">
+            Cores: {product.colors.map((color) => color.name).join(", ")}
+          </p>
+        )}
 
         <Link
           href={`/produtos/${product.slug}`}

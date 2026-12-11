@@ -1,17 +1,15 @@
 
 import type { Metadata } from "next";
-import { products } from "@/data/products";
 import { ProductFilters } from "@/components/products/product-filters";
+import { getSupabaseProducts } from "@/data/supabase-products";
 
 export const metadata: Metadata = {
   title: "Nossos produtos",
   description: "Explore a coleção de moda feminina Mariá.",
 };
 
-export default function ProductsPage() {
-  const activeProducts = products.filter(
-    (product) => product.active,
-  );
+export default async function ProductsPage() {
+  const products = await getSupabaseProducts();
 
   return (
     <main className="section">
@@ -29,7 +27,7 @@ export default function ProductsPage() {
           </p>
         </div>
 
-        <ProductFilters products={activeProducts} />
+        <ProductFilters products={products} />
       </div>
     </main>
   );

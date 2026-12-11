@@ -1,9 +1,9 @@
 
-import type { Product } from "@/types/product";
+import type { SupabaseProduct } from "@/types/supabase-product";
 import { ProductCard } from "./product-card";
 
 interface ProductGridProps {
-  products: Product[];
+  products: SupabaseProduct[];
 }
 
 export function ProductGrid({ products }: ProductGridProps) {
@@ -11,7 +11,7 @@ export function ProductGrid({ products }: ProductGridProps) {
     return (
       <div className="empty-products">
         <h3>Nenhum produto encontrado.</h3>
-        <p>Tente alterar os filtros da pesquisa.</p>
+        <p>Tente pesquisar por outro nome ou cor.</p>
       </div>
     );
   }
@@ -19,10 +19,7 @@ export function ProductGrid({ products }: ProductGridProps) {
   return (
     <div className="product-grid">
       {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-        />
+        <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );

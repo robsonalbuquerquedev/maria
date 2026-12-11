@@ -1,0 +1,24 @@
+export interface SupabaseProductColor {
+  id: string;
+  name: string;
+}
+
+export interface SupabaseProductImage {
+  id: string;
+  colorId: string | null;
+  url: string;
+  altText: string | null;
+  sortOrder: number;
+}
+
+export interface SupabaseProduct {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  material: string | null;
+  price: number;
+  sizeLabel: string | null;
+  colors: SupabaseProductColor[];
+  images: SupabaseProductImage[];
+}

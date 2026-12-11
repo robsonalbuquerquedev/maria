@@ -1,13 +1,12 @@
 
 import Link from "next/link";
 import { Heart, Leaf, Sparkles, ArrowRight } from "lucide-react";
-import { products } from "@/data/products";
+import { getSupabaseProducts } from "@/data/supabase-products";
 import { ProductGrid } from "@/components/products/product-grid";
 
-export default function HomePage() {
-  const featuredProducts = products.filter(
-    (product) => product.active && product.featured,
-  );
+export default async function HomePage() {
+  const products = await getSupabaseProducts();
+  const featuredProducts = products.slice(0, 4);
 
   return (
     <main>
@@ -38,12 +37,12 @@ export default function HomePage() {
         <div className="container">
           <div className="section-heading">
             <span className="hero-eyebrow">
-              Escolhidas para você
+              Conheça nossas peças
             </span>
 
-            <h2>Destaques da coleção</h2>
+            <h2>Conheça nossa coleção</h2>
 
-            <p>Conheça algumas peças da Mariá.</p>
+            <p>Confira algumas peças da Mariá.</p>
           </div>
 
           <ProductGrid products={featuredProducts} />
