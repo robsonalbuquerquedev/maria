@@ -24,3 +24,15 @@ export interface SupabaseProduct {
   colors: SupabaseProductColor[];
   images: SupabaseProductImage[];
 }
+
+export interface AdminStockColor {
+  id: string;
+  name: string;
+  stockQuantity: number;
+}
+
+export interface AdminStockProduct {
+  id: string;
+  name: string;
+  colors: AdminStockColor[];
+}

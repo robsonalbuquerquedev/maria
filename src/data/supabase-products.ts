@@ -1,6 +1,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import type {
+  AdminStockProduct,
   SupabaseProduct,
   SupabaseProductColor,
   SupabaseProductImage,
@@ -32,6 +33,12 @@ interface RawProduct {
   size_label: string | null;
   product_colors: RawProductColor[] | null;
   product_images: RawProductImage[] | null;
+}
+
+interface RawAdminStockProduct {
+  id: string;
+  name: string;
+  product_colors: RawProductColor[] | null;
 }
 
 const productSelection = `
@@ -137,4 +144,41 @@ export async function getSupabaseProductBySlug(
   }
 
   return mapProduct(data as RawProduct, supabase);
+}
+
+export async function getAdminStockProducts(): Promise<
+  AdminStockProduct[]
+> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("products")
+    .select(`
+      id,
+      name,
+      product_colors (
+        id,
+        name,
+        stock_quantity
+      )
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(
+      `Unable to fetch admin stock products: ${error.message}`,
+    );
+  }
+
+  return ((data ?? []) as RawAdminStockProduct[]).map(
+    (product) => ({
+      id: product.id,
+      name: product.name,
+      colors: (product.product_colors ?? []).map((color) => ({
+        id: color.id,
+        name: color.name,
+        stockQuantity: color.stock_quantity,
+      })),
+    }),
+  );
 }
