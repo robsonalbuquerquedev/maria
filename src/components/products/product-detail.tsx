@@ -24,6 +24,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
     (color) => color.id === selectedColorId,
   );
 
+  const isAvailable = (selectedColor?.stockQuantity ?? 0) > 0;
+
   const visibleImages = product.images.filter(
     (image) =>
       image.colorId === null || image.colorId === selectedColorId,
@@ -135,22 +137,45 @@ export function ProductDetail({ product }: ProductDetailProps) {
               </div>
 
               {selectedColor && (
-                <p className="product-selected-color">
-                  Cor selecionada: {selectedColor.name}
-                </p>
+                <>
+                  <p className="product-selected-color">
+                    Cor selecionada: {selectedColor.name}
+                  </p>
+
+                  <p
+                    className="product-stock-status"
+                    role="status"
+                  >
+                    {isAvailable
+                      ? selectedColor.stockQuantity === 1
+                        ? "Última unidade disponível"
+                        : "Disponível"
+                      : "Esgotado"}
+                  </p>
+                </>
               )}
             </div>
           )}
 
-          <a
-            href={createWhatsAppUrl(message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whatsapp-button"
-          >
-            <MessageCircle size={18} />
-            Consultar pelo WhatsApp
-          </a>
+          {isAvailable ? (
+            <a
+              href={createWhatsAppUrl(message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whatsapp-button"
+            >
+              <MessageCircle size={18} />
+              Consultar pelo WhatsApp
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="whatsapp-button"
+              disabled
+            >
+              Produto esgotado
+            </button>
+          )}
         </div>
       </div>
     </main>

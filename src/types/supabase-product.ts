@@ -1,6 +1,8 @@
+
 export interface SupabaseProductColor {
   id: string;
   name: string;
+  stockQuantity: number;
 }
 
 export interface SupabaseProductImage {
@@ -21,4 +23,17 @@ export interface SupabaseProduct {
   sizeLabel: string | null;
   colors: SupabaseProductColor[];
   images: SupabaseProductImage[];
+}
+
+export interface AdminStockColor {
+  id: string;
+  name: string;
+  stockQuantity: number;
+}
+
+export interface AdminStockProduct {
+  id: string;
+  name: string;
+  isActive: boolean;
+  colors: AdminStockColor[];
 }

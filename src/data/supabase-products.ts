@@ -1,6 +1,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import type {
+  AdminStockProduct,
   SupabaseProduct,
   SupabaseProductColor,
   SupabaseProductImage,
@@ -11,6 +12,7 @@ type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 interface RawProductColor {
   id: string;
   name: string;
+  stock_quantity: number;
 }
 
 interface RawProductImage {
@@ -33,6 +35,13 @@ interface RawProduct {
   product_images: RawProductImage[] | null;
 }
 
+interface RawAdminStockProduct {
+  id: string;
+  name: string;
+  is_active: boolean;
+  product_colors: RawProductColor[] | null;
+}
+
 const productSelection = `
   id,
   name,
@@ -44,7 +53,8 @@ const productSelection = `
   created_at,
   product_colors (
     id,
-    name
+    name,
+    stock_quantity
   ),
   product_images (
     id,
@@ -63,6 +73,7 @@ function mapProduct(
     (product.product_colors ?? []).map((color) => ({
       id: color.id,
       name: color.name,
+      stockQuantity: color.stock_quantity,
     }));
 
   const images: SupabaseProductImage[] =
@@ -134,4 +145,44 @@ export async function getSupabaseProductBySlug(
   }
 
   return mapProduct(data as RawProduct, supabase);
+}
+
+export async function getAdminStockProducts(): Promise<
+  AdminStockProduct[]
+> {
+  const supabase = await createClient();
+
+
+  const { data, error } = await supabase
+    .from("products")
+    .select(`
+      id,
+      name,
+      is_active,
+      product_colors (
+        id,
+        name,
+        stock_quantity
+      )
+    `)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(
+      `Unable to fetch admin stock products: ${error.message}`,
+    );
+  }
+
+  return ((data ?? []) as RawAdminStockProduct[]).map(
+    (product) => ({
+      id: product.id,
+      name: product.name,
+      isActive: product.is_active,
+      colors: (product.product_colors ?? []).map((color) => ({
+        id: color.id,
+        name: color.name,
+        stockQuantity: color.stock_quantity,
+      })),
+    }),
+  );
 }
