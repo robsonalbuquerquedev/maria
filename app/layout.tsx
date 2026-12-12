@@ -10,14 +10,44 @@ const parisienne = Parisienne({
   display: "swap",
 });
 
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://maria-three-ochre.vercel.app"),
+
   title: {
     default: "Mariá | Moda Feminina",
     template: "%s | Mariá",
   },
+
   description:
     "Descubra a coleção Mariá. Moda feminina versátil, moderna e confortável.",
+
   applicationName: "Mariá",
+
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Mariá",
+    title: "Mariá | Moda Feminina",
+    description:
+      "Descubra a coleção Mariá. Moda feminina versátil, moderna e confortável.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1648,
+        height: 928,
+        alt: "Mariá - Moda feminina versátil, moderna e confortável.",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Mariá | Moda Feminina",
+    description:
+      "Descubra a coleção Mariá. Moda feminina versátil, moderna e confortável.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
