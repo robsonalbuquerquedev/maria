@@ -11,21 +11,45 @@ interface StockProductListProps {
   products: AdminStockProduct[];
 }
 
-const filters: {
-  value: StockFilter;
-  label: string;
-}[] = [
-  { value: "all", label: "Todos" },
-  { value: "out", label: "Esgotados" },
-  { value: "low", label: "Últimas unidades" },
-  { value: "available", label: "Disponíveis" },
-];
-
 export function StockProductList({
   products,
 }: StockProductListProps) {
   const [activeFilter, setActiveFilter] =
     useState<StockFilter>("all");
+
+  const filterCounts = {
+    all: products.length,
+
+    out: products.filter((product) =>
+      product.colors.some(
+        (color) => color.stockQuantity === 0,
+      ),
+    ).length,
+
+    low: products.filter((product) =>
+      product.colors.some(
+        (color) => color.stockQuantity === 1,
+      ),
+    ).length,
+
+    available: products.filter(
+      (product) =>
+        product.colors.length > 0 &&
+        product.colors.every(
+          (color) => color.stockQuantity >= 2,
+        ),
+    ).length,
+  };
+
+  const filters: {
+    value: StockFilter;
+    label: string;
+  }[] = [
+    { value: "all", label: "Todos" },
+    { value: "out", label: "Esgotados" },
+    { value: "low", label: "Últimas unidades" },
+    { value: "available", label: "Disponíveis" },
+  ];
 
   const filteredProducts = products.filter((product) => {
     if (activeFilter === "all") {
@@ -44,16 +68,12 @@ export function StockProductList({
       );
     }
 
-    if (activeFilter === "available") {
-      return (
-        product.colors.length > 0 &&
-        product.colors.every(
-          (color) => color.stockQuantity >= 2,
-        )
-      );
-    }
-
-    return false;
+    return (
+      product.colors.length > 0 &&
+      product.colors.every(
+        (color) => color.stockQuantity >= 2,
+      )
+    );
   });
 
   return (
@@ -81,13 +101,23 @@ export function StockProductList({
               type="button"
               onClick={() => setActiveFilter(filter.value)}
               aria-pressed={isActive}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+              className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
                 isActive
                   ? "border-[#d986a1] bg-[#d986a1] text-white"
                   : "border-gray-200 bg-white text-[#684a50] hover:border-[#d986a1]"
               }`}
             >
               {filter.label}
+
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs ${
+                  isActive
+                    ? "bg-white/20 text-white"
+                    : "bg-gray-100 text-gray-600"
+                }`}
+              >
+                {filterCounts[filter.value]}
+              </span>
             </button>
           );
         })}
