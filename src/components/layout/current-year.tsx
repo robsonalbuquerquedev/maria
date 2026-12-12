@@ -1,10 +1,14 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function CurrentYear() {
-  const [year] = useState(() => new Date().getFullYear());
+  const [year, setYear] = useState<number | null>(null);
 
-  return <>{year}</>;
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
+  return <>{year ?? ""}</>;
 }
