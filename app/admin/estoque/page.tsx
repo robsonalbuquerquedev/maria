@@ -1,10 +1,12 @@
 
+import { Suspense } from "react";
+
 import { getAdminStockProducts } from "@/data/supabase-products";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { signOut } from "../actions";
 import { StockProductList } from "@/components/admin/stock-product-list";
 
-export default async function StockPage() {
+async function StockContent() {
   await requireAdmin();
 
   const products = await getAdminStockProducts();
@@ -23,6 +25,7 @@ export default async function StockPage() {
       ),
     0,
   );
+
   const outOfStockColors = products.reduce(
     (total, product) =>
       total +
@@ -76,7 +79,6 @@ export default async function StockPage() {
               disponíveis.
             </p>
           </div>
-
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="rounded-xl bg-white p-5 shadow-sm">
@@ -134,5 +136,23 @@ export default async function StockPage() {
         <StockProductList products={products} />
       </section>
     </main>
+  );
+}
+
+export default function StockPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#fff8fa] px-4 py-10">
+          <section className="mx-auto max-w-5xl">
+            <p className="text-sm text-[#684a50]">
+              Carregando administração de estoque...
+            </p>
+          </section>
+        </main>
+      }
+    >
+      <StockContent />
+    </Suspense>
   );
 }
