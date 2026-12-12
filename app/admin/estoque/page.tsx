@@ -2,6 +2,7 @@
 import { getAdminStockProducts } from "@/data/supabase-products";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { signOut } from "../actions";
+import { StockColorRow } from "@/components/admin/stock-color-row";
 
 export default async function StockPage() {
   await requireAdmin();
@@ -20,6 +21,23 @@ export default async function StockPage() {
         (colorTotal, color) => colorTotal + color.stockQuantity,
         0,
       ),
+    0,
+  );
+  const outOfStockColors = products.reduce(
+    (total, product) =>
+      total +
+      product.colors.filter(
+        (color) => color.stockQuantity === 0,
+      ).length,
+    0,
+  );
+
+  const lowStockColors = products.reduce(
+    (total, product) =>
+      total +
+      product.colors.filter(
+        (color) => color.stockQuantity === 1,
+      ).length,
     0,
   );
 
@@ -59,7 +77,8 @@ export default async function StockPage() {
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="rounded-xl bg-white p-5 shadow-sm">
               <p className="text-sm text-gray-500">
                 Produtos cadastrados
@@ -89,6 +108,26 @@ export default async function StockPage() {
                 {totalUnits}
               </p>
             </div>
+
+            <div className="rounded-xl bg-white p-5 shadow-sm">
+              <p className="text-sm text-gray-500">
+                Cores esgotadas
+              </p>
+
+              <p className="mt-2 text-2xl font-semibold text-red-600">
+                {outOfStockColors}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-white p-5 shadow-sm">
+              <p className="text-sm text-gray-500">
+                Últimas unidades
+              </p>
+
+              <p className="mt-2 text-2xl font-semibold text-amber-600">
+                {lowStockColors}
+              </p>
+            </div>
           </div>
         </section>
 
@@ -111,11 +150,10 @@ export default async function StockPage() {
                   </h3>
 
                   <span
-                    className={`w-fit rounded-full px-3 py-1 text-xs font-medium ${
-                      product.isActive
-                        ? "bg-green-50 text-green-700"
-                        : "bg-gray-100 text-gray-600"
-                    }`}
+                    className={`w-fit rounded-full px-3 py-1 text-xs font-medium ${product.isActive
+                      ? "bg-green-50 text-green-700"
+                      : "bg-gray-100 text-gray-600"
+                      }`}
                   >
                     {product.isActive ? "Ativo" : "Inativo"}
                   </span>
@@ -127,23 +165,15 @@ export default async function StockPage() {
                       Nenhuma cor cadastrada para este produto.
                     </p>
                   ) : (
+
                     <div className="divide-y divide-gray-100">
                       {product.colors.map((color) => (
-                        <div
+                        <StockColorRow
                           key={color.id}
-                          className="flex items-center justify-between gap-4 py-3"
-                        >
-                          <span className="text-sm text-[#684a50]">
-                            {color.name}
-                          </span>
-
-                          <span className="text-sm font-medium text-[#684a50]">
-                            {color.stockQuantity}{" "}
-                            {color.stockQuantity === 1
-                              ? "unidade"
-                              : "unidades"}
-                          </span>
-                        </div>
+                          colorId={color.id}
+                          colorName={color.name}
+                          stockQuantity={color.stockQuantity}
+                        />
                       ))}
                     </div>
                   )}
