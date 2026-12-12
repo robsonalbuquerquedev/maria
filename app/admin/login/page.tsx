@@ -1,4 +1,5 @@
 
+import { Suspense } from "react";
 import { signIn } from "./actions";
 
 interface LoginPageProps {
@@ -7,7 +8,7 @@ interface LoginPageProps {
   }>;
 }
 
-export default async function LoginPage({
+async function LoginContent({
   searchParams,
 }: LoginPageProps) {
   const { error } = await searchParams;
@@ -88,5 +89,23 @@ export default async function LoginPage({
         </form>
       </section>
     </main>
+  );
+}
+
+export default function LoginPage({
+  searchParams,
+}: LoginPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#fff8fa] px-4">
+          <p className="text-sm text-[#684a50]">
+            Carregando acesso administrativo...
+          </p>
+        </main>
+      }
+    >
+      <LoginContent searchParams={searchParams} />
+    </Suspense>
   );
 }
