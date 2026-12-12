@@ -17,6 +17,15 @@ export function StockProductList({
   const [activeFilter, setActiveFilter] =
     useState<StockFilter>("all");
 
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const normalizeText = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
   const filterCounts = {
     all: products.length,
 
@@ -41,17 +50,17 @@ export function StockProductList({
     ).length,
   };
 
-  const filters: {
-    value: StockFilter;
-    label: string;
-  }[] = [
-    { value: "all", label: "Todos" },
-    { value: "out", label: "Esgotados" },
-    { value: "low", label: "Últimas unidades" },
-    { value: "available", label: "Disponíveis" },
-  ];
+  const normalizedSearch = normalizeText(searchTerm);
 
   const filteredProducts = products.filter((product) => {
+    const matchesSearch = normalizeText(product.name).includes(
+      normalizedSearch,
+    );
+
+    if (!matchesSearch) {
+      return false;
+    }
+
     if (activeFilter === "all") {
       return true;
     }
@@ -76,6 +85,16 @@ export function StockProductList({
     );
   });
 
+  const filters: {
+    value: StockFilter;
+    label: string;
+  }[] = [
+    { value: "all", label: "Todos" },
+    { value: "out", label: "Esgotados" },
+    { value: "low", label: "Últimas unidades" },
+    { value: "available", label: "Disponíveis" },
+  ];
+
   return (
     <section className="mt-8 space-y-5">
       <div>
@@ -84,8 +103,19 @@ export function StockProductList({
         </h2>
 
         <p className="mt-1 text-sm text-gray-500">
-          Filtre os produtos de acordo com a situação do estoque.
+          Pesquise produtos e filtre pela situação do estoque.
         </p>
+      </div>
+
+      <div className="relative">
+        <input
+          type="search"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          placeholder="Buscar produto pelo nome..."
+          aria-label="Buscar produto pelo nome"
+          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-[#684a50] outline-none transition placeholder:text-gray-400 focus:border-[#d986a1] focus:ring-2 focus:ring-[#d986a1]/10"
+        />
       </div>
 
       <div
@@ -123,7 +153,7 @@ export function StockProductList({
         })}
       </div>
 
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-gray-500" aria-live="polite">
         {filteredProducts.length}{" "}
         {filteredProducts.length === 1
           ? "produto encontrado"
@@ -133,7 +163,7 @@ export function StockProductList({
       {filteredProducts.length === 0 ? (
         <div className="rounded-xl bg-white p-8 text-center shadow-sm">
           <p className="text-sm text-gray-500">
-            Nenhum produto encontrado nesta situação de estoque.
+            Nenhum produto encontrado. Tente outro nome ou filtro.
           </p>
         </div>
       ) : (
