@@ -11,6 +11,7 @@ export function createProductMessage(
   productName: string,
   sizeInformation: string | null,
   color: string,
+  isOutOfStock = false,
 ) {
   return [
     "Olá! Tenho interesse em um produto da Mariá.",
@@ -21,6 +22,8 @@ export function createProductMessage(
       : []),
     `Cor: ${color}`,
     "",
-    "Gostaria de consultar a disponibilidade e finalizar minha compra.",
+    isOutOfStock
+      ? "Vi que este produto está esgotado. Gostaria de saber se haverá reposição ou possibilidade de encomenda."
+      : "Gostaria de consultar a disponibilidade e finalizar minha compra.",
   ].join("\n");
 }

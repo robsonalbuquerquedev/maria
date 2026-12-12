@@ -26,6 +26,10 @@ export function ProductDetail({ product }: ProductDetailProps) {
 
   const isAvailable = (selectedColor?.stockQuantity ?? 0) > 0;
 
+  const isOutOfStock =
+    selectedColor !== undefined &&
+    selectedColor.stockQuantity === 0;
+
   const visibleImages = product.images.filter(
     (image) =>
       image.colorId === null || image.colorId === selectedColorId,
@@ -44,6 +48,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
     product.name,
     product.sizeLabel,
     selectedColor?.name ?? "Não informada",
+    isOutOfStock,
   );
 
   return (
@@ -71,11 +76,10 @@ export function ProductDetail({ product }: ProductDetailProps) {
                 <button
                   key={image.id}
                   type="button"
-                  className={`product-gallery-thumbnail ${
-                    activeImage?.id === image.id
-                      ? "product-gallery-thumbnail-active"
-                      : ""
-                  }`}
+                  className={`product-gallery-thumbnail ${activeImage?.id === image.id
+                    ? "product-gallery-thumbnail-active"
+                    : ""
+                    }`}
                   onClick={() => setSelectedImageId(image.id)}
                   aria-label={`Ver fotografia ${image.sortOrder + 1}`}
                   aria-pressed={activeImage?.id === image.id}
@@ -120,11 +124,10 @@ export function ProductDetail({ product }: ProductDetailProps) {
                   <button
                     key={color.id}
                     type="button"
-                    className={`product-color-button ${
-                      selectedColorId === color.id
-                        ? "product-color-button-active"
-                        : ""
-                    }`}
+                    className={`product-color-button ${selectedColorId === color.id
+                      ? "product-color-button-active"
+                      : ""
+                      }`}
                     onClick={() => {
                       setSelectedColorId(color.id);
                       setSelectedImageId(null);
@@ -157,25 +160,17 @@ export function ProductDetail({ product }: ProductDetailProps) {
             </div>
           )}
 
-          {isAvailable ? (
-            <a
-              href={createWhatsAppUrl(message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whatsapp-button"
-            >
-              <MessageCircle size={18} />
-              Consultar pelo WhatsApp
-            </a>
-          ) : (
-            <button
-              type="button"
-              className="whatsapp-button"
-              disabled
-            >
-              Produto esgotado
-            </button>
-          )}
+          <a
+            href={createWhatsAppUrl(message)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whatsapp-button"
+          >
+            <MessageCircle size={18} />
+            {isOutOfStock
+              ? "Consultar reposição pelo WhatsApp"
+              : "Consultar pelo WhatsApp"}
+          </a>
         </div>
       </div>
     </main>
